@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Issues Tracker - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+        <div class="header-section">
+            <img src="github-logo.png" alt="GitHub Logo" class="logo">
+            <h1 class="title">GitHub Issues Tracker</h1>
+            <p class="subtitle">Sign in to manage your issues</p>
+        </div>
+
+        <form id="loginForm" class="form-container">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter Username" required>
+                <span class="hint">Default: admin</span>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter Password" required>
+                <span class="hint">Default: admin123</span>
+            </div>
+
+            <button type="submit" class="signin-btn">Sign In</button>
+        </form>
+
+        <div class="divider">
+            <hr> <span>OR</span> <hr>
+        </div>
+
+        <div class="demo-box">
+            <p class="demo-title">Demo Credentials:</p>
+            <p><strong>Username:</strong> admin</p>
+            <p><strong>Password:</strong> admin123</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
