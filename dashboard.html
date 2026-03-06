@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Issues Tracker</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-10">
+
+<div class="max-w-7xl mx-auto">
+
+<!-- Header -->
+
+<div class="flex justify-between items-center mb-6">
+
+<h1 class="text-2xl font-bold">
+GitHub Issues Tracker
+</h1>
+
+<input
+id="searchInput"
+type="text"
+placeholder="Search issues..."
+class="border rounded p-2 w-64"
+/>
+
+</div>
+
+
+<!-- Tabs -->
+
+<div class="flex gap-3 mb-6">
+
+<button
+id="allBtn"
+onclick="filterIssues('all')"
+class="tabBtn px-4 py-2 bg-purple-600 text-white font-bold rounded"
+>
+All
+</button>
+
+<button
+id="openBtn"
+onclick="filterIssues('open')"
+class="tabBtn px-4 py-2 bg-gray-200 rounded"
+>
+Open
+</button>
+
+<button
+id="closedBtn"
+onclick="filterIssues('closed')"
+class="tabBtn px-4 py-2 bg-gray-200 rounded"
+>
+Closed
+</button>
+
+</div>
+
+
+<!-- Issues Count -->
+
+<div class="bg-white p-5 rounded shadow mb-6 flex justify-between">
+
+<div>
+
+<h2 class="font-bold text-lg">
+<span id="issueCount">0</span> Issues
+</h2>
+
+<p class="text-gray-500 text-sm">
+Track and manage your project issues
+</p>
+
+</div>
+
+<div class="flex gap-4 text-sm">
+
+<span class="text-green-500">● Open</span>
+
+<span class="text-purple-500">● Closed</span>
+
+</div>
+
+</div>
+
+
+<!-- Issues Grid -->
+
+<div
+id="issuesContainer"
+class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+>
+
+</div>
+
+</div>
+
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
