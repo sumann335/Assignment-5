@@ -11,9 +11,7 @@
 <div class="max-w-7xl mx-auto">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <h1 class="text-xl font-semibold flex items-center gap-2">
-            <img src="github-logo.png" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.87 10.93c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.73 1.26 3.4.97.1-.76.41-1.26.74-1.55-2.55-.29-5.23-1.27-5.23-5.65 0-1.25.45-2.27 1.19-3.07-.12-.29-.52-1.45.11-3.02 0 0 .98-.31 3.2 1.17a11.2 11.2 0 0 1 5.82 0c2.22-1.48 3.2-1.17 3.2-1.17.63 1.57.23 2.73.11 3.02.74.8 1.19 1.82 1.19 3.07 0 4.39-2.69 5.36-5.26 5.64.42.36.8 1.08.8 2.18v3.24c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/>
-            </svg>
+            <img src="github-logo.png" alt="" style="width: 40px;">
             GitHub Issues Tracker
         </h1>
         <div class="flex items-center gap-3 w-full md:w-auto">
@@ -22,10 +20,18 @@
         </div>
     </div>
 
-    <div class="flex gap-3 mb-6 overflow-x-auto pb-2">
-        <button id="allBtn" onclick="filterIssues('all')" class="tabBtn px-4 py-2 bg-purple-600 text-white font-bold rounded">All</button>
-        <button id="openBtn" onclick="filterIssues('open')" class="tabBtn px-4 py-2 bg-gray-200 rounded">Open</button>
-        <button id="closedBtn" onclick="filterIssues('closed')" class="tabBtn px-4 py-2 bg-gray-200 rounded">Closed</button>
+    <div class="flex gap-3 mb-6">
+        <button id="allBtn" onclick="filterIssues('all')" class="tabBtn px-4 py-2 bg-purple-600 text-white font-bold rounded">
+            All
+        </button>
+
+        <button id="openBtn" onclick="filterIssues('open')" class="tabBtn px-4 py-2 bg-gray-200 rounded">
+            Open
+        </button>
+        
+        <button id="closedBtn" onclick="filterIssues('closed')" class="tabBtn px-4 py-2 bg-gray-200 rounded">
+            Closed
+        </button>
     </div>
 
     <div class="bg-white p-6 rounded shadow mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -47,10 +53,10 @@
     <div id="issuesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
 
     <div id="issueModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <div class="bg-white rounded-lg max-w-2xl w-full p-6 md:p-8 shadow-2xl relative">
             <div id="modalContent"></div>
-            <div class="mt-8 flex justify-end">
-                <button onclick="closeModal()" class="bg-purple-600 text-white px-8 py-2.5 rounded-lg font-bold hover:bg-purple-700 transition-colors">Close</button>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeModal()" class="bg-purple-600 text-white px-6 py-2 rounded font-medium">Close</button>
             </div>
         </div>
     </div>
