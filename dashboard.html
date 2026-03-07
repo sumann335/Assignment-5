@@ -1,128 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>GitHub Issues Tracker</title>
-
-<script src="https://cdn.tailwindcss.com"></script>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Issues Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-
 
 <body class="bg-gray-100 p-10">
 
 <div class="max-w-7xl mx-auto">
 
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-xl font-semibold flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.87 10.93c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.73 1.26 3.4.97.1-.76.41-1.26.74-1.55-2.55-.29-5.23-1.27-5.23-5.65 0-1.25.45-2.27 1.19-3.07-.12-.29-.52-1.45.11-3.02 0 0 .98-.31 3.2 1.17a11.2 11.2 0 0 1 5.82 0c2.22-1.48 3.2-1.17 3.2-1.17.63 1.57.23 2.73.11 3.02.74.8 1.19 1.82 1.19 3.07 0 4.39-2.69 5.36-5.26 5.64.42.36.8 1.08.8 2.18v3.24c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/>
+            </svg>
+            GitHub Issues Tracker
+        </h1>
 
-<!-- HEADER -->
+        <div class="flex items-center gap-3">
+            <input id="searchInput" type="text" placeholder="Search issues..." class="border border-gray-300 rounded px-3 py-2 text-sm w-64" />
+            <button class="bg-purple-600 text-white px-4 py-2 rounded text-sm font-medium">
+                + New Issue
+            </button>
+        </div>
+    </div>
 
-<div class="flex justify-between items-center mb-8">
+    <div class="flex gap-3 mb-6">
+        <button id="allBtn" onclick="filterIssues('all')" class="tabBtn px-4 py-2 bg-purple-600 text-white font-bold rounded"> All </button>
+        <button id="openBtn" onclick="filterIssues('open')" class="tabBtn px-4 py-2 bg-gray-200 rounded"> Open </button>
+        <button id="closedBtn" onclick="filterIssues('closed')" class="tabBtn px-4 py-2 bg-gray-200 rounded"> Closed </button>
+    </div>
 
-<h1 class="text-xl font-semibold flex items-center gap-2">
+    <div class="bg-white p-6 rounded shadow mb-6 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="bg-purple-100 p-3 rounded-full">
+                <img src="Aperture.png" alt="Icon" class="w-8 h-8"> 
+            </div>
+            
+            <div>
+                <h2 class="font-bold text-lg">
+                    <span id="issueCount">0</span> Issues
+                </h2>
+                <p class="text-gray-500 text-sm">
+                    Track and manage your project issues
+                </p>
+            </div>
+        </div>
 
-<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-<path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.87 10.93c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.73 1.26 3.4.97.1-.76.41-1.26.74-1.55-2.55-.29-5.23-1.27-5.23-5.65 0-1.25.45-2.27 1.19-3.07-.12-.29-.52-1.45.11-3.02 0 0 .98-.31 3.2 1.17a11.2 11.2 0 0 1 5.82 0c2.22-1.48 3.2-1.17 3.2-1.17.63 1.57.23 2.73.11 3.02.74.8 1.19 1.82 1.19 3.07 0 4.39-2.69 5.36-5.26 5.64.42.36.8 1.08.8 2.18v3.24c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/>
-</svg>
+        <div class="flex gap-4 text-sm font-medium">
+            <span class="text-green-500 flex items-center gap-1">● Open</span>
+            <span class="text-purple-500 flex items-center gap-1">● Closed</span>
+        </div>
+    </div>
 
-GitHub Issues Tracker
-
-</h1>
-
-
-<div class="flex items-center gap-3">
-
-<input
-id="searchInput"
-type="text"
-placeholder="Search issues..."
-class="border border-gray-300 rounded px-3 py-2 text-sm w-64"
-/>
-
-<button
-class="bg-purple-600 text-white px-4 py-2 rounded text-sm font-medium"
->
-+ New Issue
-</button>
-
-</div>
-
-</div>
-
-
-
-<!-- TABS -->
-
-<div class="flex gap-3 mb-6">
-
-<button
-id="allBtn"
-onclick="filterIssues('all')"
-class="tabBtn px-4 py-2 bg-purple-600 text-white font-bold rounded"
->
-All
-</button>
-
-<button
-id="openBtn"
-onclick="filterIssues('open')"
-class="tabBtn px-4 py-2 bg-gray-200 rounded"
->
-Open
-</button>
-
-<button
-id="closedBtn"
-onclick="filterIssues('closed')"
-class="tabBtn px-4 py-2 bg-gray-200 rounded"
->
-Closed
-</button>
-
-</div>
-
-
-
-<!-- ISSUE COUNT -->
-
-<div class="bg-white p-6 rounded shadow mb-6 flex justify-between">
-
-<div>
-
-<h2 class="font-bold text-lg">
-
-<span id="issueCount">0</span> Issues
-
-</h2>
-
-<p class="text-gray-500 text-sm">
-Track and manage your project issues
-</p>
-
-</div>
-
-<div class="flex gap-4 text-sm">
-
-<span class="text-green-500">● Open</span>
-
-<span class="text-purple-500">● Closed</span>
-
-</div>
-
-</div>
-
-
-
-<!-- ISSUES GRID -->
-
-<div
-id="issuesContainer"
-class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
->
-
-</div>
-
+    <div id="issuesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        </div>
 
 </div>
 

@@ -238,13 +238,22 @@ async function loadIssues() {
     const res = await fetch(API_URL);
     const result = await res.json();
     
-    // API থেকে ডেটা নেওয়া (result.data তে অরিজিনাল লিস্ট থাকে)
+    // API থেকে ডেটা নেওয়া
     allIssues = result.data || result;
     
-    document.getElementById("issueCount").innerText = allIssues.length;
+    // শুরুতে সব ইস্যুর সংখ্যা দেখানো
+    updateIssueCount(allIssues.length, "all");
     displayIssues(allIssues);
   } catch (err) {
     console.log("API Error:", err);
+  }
+}
+
+// সংখ্যা আপডেট করার ফাংশন
+function updateIssueCount(count, type) {
+  const countElement = document.getElementById("issueCount");
+  if (countElement) {
+    countElement.innerText = count;
   }
 }
 
@@ -253,29 +262,27 @@ function displayIssues(issues) {
   container.innerHTML = "";
 
   issues.forEach(issue => {
-    // Priority চেক (API তে high, medium, low থাকে তাই uppercase করে নেওয়া হয়েছে)
+    // Priority লজিক
     const priority = issue.priority ? issue.priority.toUpperCase() : "LOW";
 
     let borderColor = "";
     let badgeColor = "";
     let iconImage = "";
 
-    // --- আপনার চাহিদা অনুযায়ী লজিক ---
     if (priority === "HIGH") {
       borderColor = "border-red-400";
       badgeColor = "bg-red-100 text-red-500";
-      iconImage = "Open-Status copy.png"; // হাই হলে সবুজ রিং
+      iconImage = "Open-Status copy.png"; // সবুজ রিং
     } 
     else if (priority === "MEDIUM") {
       borderColor = "border-yellow-400";
       badgeColor = "bg-yellow-100 text-yellow-600";
-      iconImage = "Open-Status copy.png"; // মিডিয়াম হলেও সবুজ রিং
+      iconImage = "Open-Status copy.png"; // সবুজ রিং
     } 
     else {
-      // LOW এর জন্য
       borderColor = "border-purple-400";
       badgeColor = "bg-purple-100 text-purple-600";
-      iconImage = "Closed- Status .png"; // লো হলে টিক চিহ্ন
+      iconImage = "Closed- Status .png"; // টিক চিহ্ন
     }
 
     const date = issue.createdAt
@@ -321,7 +328,7 @@ function displayIssues(issues) {
   });
 }
 
-// ফিল্টার ফাংশন (All, Open, Closed এর জন্য)
+// ফিল্টার ফাংশন যা সংখ্যাও আপডেট করবে
 function filterIssues(type) {
   const buttons = document.querySelectorAll(".tabBtn");
   buttons.forEach(btn => {
@@ -336,12 +343,15 @@ function filterIssues(type) {
       btn.classList.add("bg-purple-600","text-white","font-bold");
   }
 
+  let filtered;
   if (type === "all") {
-    displayIssues(allIssues);
-    return;
+    filtered = allIssues;
+  } else {
+    filtered = allIssues.filter(issue => issue.status?.toLowerCase() === type);
   }
 
-  const filtered = allIssues.filter(issue => issue.status?.toLowerCase() === type);
+  // ফিল্টার অনুযায়ী সংখ্যা আপডেট করা
+  updateIssueCount(filtered.length, type);
   displayIssues(filtered);
 }
 
@@ -352,8 +362,10 @@ document.getElementById("searchInput").addEventListener("input", function(){
     issue.title?.toLowerCase().includes(text) || 
     issue.description?.toLowerCase().includes(text)
   );
+  
+  // সার্চ রেজাল্ট অনুযায়ী সংখ্যা আপডেট
+  updateIssueCount(filtered.length, "search");
   displayIssues(filtered);
 });
 
-// পেজ লোড হলে কল হবে
 loadIssues();
